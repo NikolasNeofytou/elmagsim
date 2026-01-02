@@ -1,0 +1,1 @@
+"""Core FDTD engine."""
