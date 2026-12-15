@@ -20,6 +20,17 @@ a = 10⁻⁴ λ at ka = 0.16, 4.9× for a = 5×10⁻³ λ at ka = 1.26 (`demo_mo
 expected to be shape (a thin wire fills little of its sphere), which is what shape-specific bounds
 would measure.
 
-**Next.** Plates and bent wires (RWG basis on triangles), stored-energy matrices (Vandenbosch /
-Gustafsson) and the current-optimisation bound Q_lb = min over currents of max(W_e, W_m) / P_rad
-for a given shape.
+**Shape bound (`bounds.py`).** Stored-energy matrices X_e, X_m (Vandenbosch 2010 form) and the
+dual current-optimisation bound Q_lb = max over ν of min over currents of
+I^H(νX_e + (1−ν)X_m)I / I^H R I: the lowest Q any axial current on the same wire can have.
+Checks (`tests/test_mom_bounds.py`, 9 tests): X_m − X_e equals Im Z; Q from the energies of the
+solved current matches the impedance Q within 3% (two independent scorers); Chu < bound ≤ fed
+dipole; the bound converges; dropping the sin(kR) energy terms (a broken twin) is caught.
+
+**Result: the gap is mostly shape.** A centre-fed thin dipole is only **1.05–1.5×** above the
+bound for its own shape, while that shape bound sits **5–21×** above Chu (`demo_mom_q.py`). So a
+thin straight wire is nearly as good as any current on that wire can be; the Chu sphere is the
+loose part.
+
+**Next.** Plates and bent wires (RWG basis on triangles), so that shapes that fill more of their
+sphere (meanders, folded and planar antennas) can be compared.
