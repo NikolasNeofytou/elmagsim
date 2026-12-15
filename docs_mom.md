@@ -32,5 +32,28 @@ bound for its own shape, while that shape bound sits **5–21×** above Chu (`de
 thin straight wire is nearly as good as any current on that wire can be; the Chu sphere is the
 loose part.
 
-**Next.** Plates and bent wires (RWG basis on triangles), so that shapes that fill more of their
-sphere (meanders, folded and planar antennas) can be compared.
+**Plates (`rwg.py`).** RWG method of moments on planar triangle meshes: closed-form 1/R
+integrals over each source triangle (Wilton et al. 1984, in-plane case), 7-point quadrature,
+delta-gap feed across a strip, far-field power, the same stored-energy matrices and bound.
+Meshes: any union of grid cells (strips, plates, meanders) and ring-Delaunay disks.
+Checks (`tests/test_mom_rwg.py`, 8 tests): closed-form integrals vs brute force; power balance
+1.0002; a strip of width w matches the wire solver at radius w/4 (Z within 5%, bound within 3%);
+energy Q = impedance Q within 2%; the disk bound converges to the polarisability limit
+Q·(ka)³ → 3π/4 (6 rings 2.46, 10 rings 2.41, extrapolated ≈ 2.39 vs 2.356); disk < plate < strip,
+all above Chu; a broken twin (no closed-form 1/R term) is caught.
+
+**Result: shape bounds for planar antennas in the same sphere** (`demo_mom_plates.py`), as
+multiples of Chu:
+
+| shape | ka = 0.3 | ka = 0.5 |
+|---|---|---|
+| disk (fills the circle) | 2.37× | 2.19× |
+| square plate (inscribed) | 4.38× | 3.99× |
+| meander inside that square | 6.31× | 5.61× |
+| strip 2a × 2a/50 | 15.3× | 13.4× |
+
+So even the best planar shape sits about 2.2× above Chu, and the "gap above Chu" of a real
+planar antenna is mostly fixed by its outline before any design choice.
+
+Note: two older FDTD tests (`test_air_glass_interface`, `test_vacuum_propagation_stable`) fail
+with and without this work; the MoM code does not touch the FDTD modules.
