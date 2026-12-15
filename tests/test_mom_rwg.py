@@ -92,6 +92,17 @@ def test_shapes_order_and_chu():
     assert chu < q_disk < q_plate < q_strip
 
 
+def test_rectangle_two_to_one_matches_capek_table():
+    """Capek et al., 'Optimal planar electric dipole antennas' (arXiv 1808.10755), Table I:
+    (ka)^3 Q_lb = 4.3 for a rectangle with L/W = 2. Converges from above with the mesh
+    (4.44, 4.38, 4.34, 4.32 for 12x6 ... 24x12)."""
+    ka = 0.1
+    a = ka / (2 * np.pi)
+    L = 2 * a / np.sqrt(1.25)
+    qb = rwg.q_lower_bound(*rwg.matrices(rwg.rectangle_mesh(L, L / 2, 16, 8), F)[1:], 51)[0]
+    assert 4.3 < qb * ka ** 3 < 1.03 * 4.3
+
+
 # ---- broken twin ----
 
 def test_twin_without_the_static_term_is_caught(monkeypatch):

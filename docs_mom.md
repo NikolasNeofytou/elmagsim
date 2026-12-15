@@ -55,5 +55,10 @@ multiples of Chu:
 So even the best planar shape sits about 2.2× above Chu, and the "gap above Chu" of a real
 planar antenna is mostly fixed by its outline before any design choice.
 
+Published check: a rectangle with L/W = 2 gives (ka)³·Q_lb = 4.44, 4.38, 4.34, 4.32 on 12×6 to
+24×12 meshes, against 4.3 in Capek et al., "Optimal planar electric dipole antennas" (IEEE AP
+Magazine 2019, arXiv 1808.10755), Table I. This bound is the floor used for planar designs in
+hypatia's antenna ledger (project 27).
+
 Note: two older FDTD tests (`test_air_glass_interface`, `test_vacuum_propagation_stable`) fail
 with and without this work; the MoM code does not touch the FDTD modules.
