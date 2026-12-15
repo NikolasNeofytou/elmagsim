@@ -35,6 +35,10 @@ pip install -e .
 python -m emwavesim.app.main
 ```
 
+## Method of moments (thin wires)
+
+A frequency-domain thin-wire MoM solver lives in `src/emwavesim/mom/` (currents, input impedance, radiated power, Q). See [docs_mom.md](docs_mom.md).
+
 ## Validation
 
 Each stage includes quantitative checks:
